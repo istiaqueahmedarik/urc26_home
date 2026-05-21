@@ -1,0 +1,91 @@
+# Identity rules:
+# - The receiver matches a camera by network.sender_id + cameras[].id.
+# - The display name is only for humans and can be changed freely.
+# - With sender_id=rig-a and camera id=front, the receiver key becomes rig-a/front.
+network:
+  sender_id: rig-a  # Must match receiver_config.yaml -> known_senders[].id
+  sender_name: Rig A
+  control_port: 5700
+receiver:
+  ip: 192.168.2.15
+  metadata_port: 5600
+  heartbeat_hz: 2
+transport:
+  mtu: 1200
+  udp_buffer_size: 1048576
+  srt_latency_ms: 10
+cameras:
+  - id: camera1_b  # Must match receiver_config.yaml -> known_senders[].cameras[].id
+    name: Camera 1 (Best)  # Display label only
+    device: /dev/camera1
+    video_port: 5000
+    width: 1280
+    height: 720
+    fps: 30
+    bitrate: 8000
+    enabled: true
+    test_source: false
+
+  - id: camera1_m  # Must match receiver_config.yaml -> known_senders[].cameras[].id
+    name: Camera 1 (Medium)  # Display label only
+    device: /dev/camera1
+    video_port: 5000
+    width: 640
+    height: 360
+    fps: 30
+    bitrate: 4000
+    enabled: true
+    test_source: false
+
+  - id: camera1_l  # Must match receiver_config.yaml -> known_senders[].cameras[].id
+    name: Camera 1 (Standard)  # Display label only
+    device: /dev/camera1
+    video_port: 5000
+    width: 1280
+    height: 720
+    fps: 10
+    bitrate: 500
+    enabled: true
+    test_source: false
+    
+  - id: camera2_b  # Must match receiver_config.yaml -> known_senders[].cameras[].id
+    name: Camera 2 (Best)  # Display label only
+    device: /dev/camera2
+    video_port: 5001
+    width: 1280
+    height: 960
+    fps: 15
+    bitrate: 8000
+    enabled: true
+    test_source: false
+
+  - id: camera2_m  # Must match receiver_config.yaml -> known_senders[].cameras[].id
+    name: Camera 2 (Medium)  # Display label only
+    device: /dev/camera2
+    video_port: 5001
+    width: 800
+    height: 600
+    fps: 30
+    bitrate: 4000
+    enabled: true
+    test_source: false
+
+  - id: camera2_l  # Must match receiver_config.yaml -> known_senders[].cameras[].id
+    name: Camera 2 (Standard)  # Display label only
+    device: /dev/camera2
+    video_port: 5001  
+    width: 640
+    height: 480
+    fps: 30
+    bitrate: 500
+    enabled: true
+    test_source: false
+
+# Hardware acceleration for encoding:
+#   "auto"  - Use VA-API/QSV/NVENC if available (recommended)
+#   "vaapi" - Force Intel/AMD VA-API
+#   "qsv"   - Force Intel QuickSync (oneAPI)
+#   "nvenc" - Force NVIDIA NVENC
+#   "none"  - Force software encoding (x264)
+encoder:
+  hw_accel: auto
